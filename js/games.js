@@ -8,6 +8,8 @@
  *   art     picture for the card (optional; a gradient is drawn without one)
  *   colour  the card's accent colour
  *   status  'live' (Play button) or 'soon' (greyed out, "Coming soon")
+ *   changelog  the game's changelog file (G.CHANGELOG = [{ at, title, new/chg/fix }...], newest first): the hub
+ *              reads it to show when the game was last updated and its recent updates (js/updates.js)
  */
 window.GAMES = [
   {
@@ -17,7 +19,8 @@ window.GAMES = [
     url: '/Megamon/',
     art: '/Megamon/assets/og-image.jpg',
     colour: '#ffd23f',
-    status: 'live'
+    status: 'live',
+    changelog: '/Megamon/js/data/changelog.js'
   },
   {
     id: 'td',
@@ -26,6 +29,7 @@ window.GAMES = [
     url: '/TowerDefense/',
     art: null,
     colour: '#5fe0b0',
-    status: 'soon'
+    status: 'soon',
+    changelog: '/TowerDefense/js/data/changelog.js'
   }
 ];

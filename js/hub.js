@@ -20,7 +20,9 @@
     const p = document.createElement('p'); p.textContent = g.tag;
     const b = document.createElement('span');
     b.className = 'btn'; b.textContent = live ? 'Play' : 'Coming soon';
-    body.append(h, p, b);
+    const upd = document.createElement('div');
+    upd.className = 'updated'; upd.dataset.game = g.id; upd.textContent = g.changelog ? 'Checking for updates…' : '';
+    body.append(h, p, upd, b);
     card.appendChild(body);
     list.appendChild(card);
   }

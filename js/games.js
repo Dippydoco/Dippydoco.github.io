@@ -25,11 +25,11 @@ window.GAMES = [
   {
     id: 'td',
     name: 'Tower Defense',
-    tag: 'A new game in the works.',
+    tag: 'Defend the routes with your Pokémon towers. Early version.',
     url: '/TowerDefense/',
     art: null,
     colour: '#5fe0b0',
-    status: 'soon',
+    status: 'live',
     changelog: '/TowerDefense/js/data/changelog.js'
   }
 ];

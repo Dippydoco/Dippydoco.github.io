@@ -27,7 +27,7 @@
   }
   const stamp = d => d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function el(tag, cls, text) { if (tag.includes('.')) [tag, cls] = tag.split('.'); const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   async function run() {
     const all = [];
@@ -38,7 +38,7 @@
         if (!list.length) { if (slot) slot.textContent = ''; return; }
         const last = list[0];
         if (slot) {
-          slot.replaceChildren(el('b', null, 'Updated ' + ago(when(last))), el('span', null, ' · ' + last.title));
+          slot.replaceChildren(last.v ? el('span.ver', null, 'v' + last.v + ' · ') : '', el('b', null, 'Updated ' + ago(when(last))), el('span', null, ' · ' + last.title));
           slot.title = stamp(when(last));
         }
         for (const e of list.slice(0, RECENT)) all.push({ g, e });

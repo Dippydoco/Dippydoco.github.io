@@ -39,10 +39,11 @@
   }
 
   function show(name) {
+    window.dispatchEvent(new CustomEvent('hubuser', { detail: name }));     // (the world shows it over your head)
     const el = document.getElementById('who');
     if (!el) return;
     el.classList.toggle('in', !!name);
-    el.textContent = name ? 'Signed in as ' + name : 'Not signed in. Sign in inside any game and it works everywhere.';
+    el.textContent = name ? 'Signed in as ' + name : 'Not signed in (sign in inside any game)';
   }
 
   async function start() {

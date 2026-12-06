@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Hub</title>
+<meta name="description" content="Pick a game to play.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<style>
+  @font-face { font-family: 'm6x11'; src: url('assets/fonts/PixeloidSans.woff2') format('woff2'); font-weight: 100 550; font-display: swap; }
+  @font-face { font-family: 'm6x11'; src: url('assets/fonts/m6x11plus.ttf') format('truetype'); font-weight: 551 900; font-display: swap; }
+  :root { --navy: #0a1430; --box1: #2c519f; --box2: #1a3170; --edge: #f4f8ff; --gold: #ffd23f; --muted: #b9cbf0; }
+  * { box-sizing: border-box; }
+  html { background: var(--navy); }
+  body {
+    margin: 0; min-height: 100vh; color: #fff;
+    font-family: m6x11, 'Segoe UI', sans-serif; font-size: 16px;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(80, 130, 255, .35), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 32px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 32px),
+      var(--navy);
+    -webkit-font-smoothing: none; image-rendering: pixelated;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 {
+    margin: 0; text-align: center; font-weight: 700; font-size: clamp(44px, 9vw, 76px); letter-spacing: 2px;
+    color: var(--gold); text-shadow: 0 4px 0 #b07a00, 0 8px 0 rgba(0,0,0,.35);
+  }
+  .sub { text-align: center; color: var(--muted); margin: 14px 0 6px; }
+  #who {
+    margin: 0 auto 36px; width: fit-content; max-width: 100%; padding: 6px 14px; border-radius: 6px;
+    background: rgba(255,255,255,.06); color: var(--muted); font-size: 14px; text-align: center;
+  }
+  #who.in { color: #fff; background: rgba(95, 224, 176, .18); box-shadow: inset 0 0 0 2px rgba(95, 224, 176, .5); }
+  #games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card {
+    display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden;
+    background: linear-gradient(180deg, var(--box1), var(--box2));
+    border: 3px solid var(--edge); border-radius: 10px; box-shadow: 0 6px 0 rgba(0,0,0,.4);
+    transition: transform .12s, box-shadow .12s;
+  }
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 0 0 3px var(--accent); outline: none; }
+  a.card:active { transform: translateY(0); box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+  .art {
+    aspect-ratio: 1200 / 630; background: linear-gradient(135deg, var(--accent), #1a3170) center / cover no-repeat;
+    border-bottom: 3px solid var(--edge);
+    display: grid; place-items: center; font-weight: 700; font-size: 34px; text-shadow: 0 3px 0 rgba(0,0,0,.4);
+  }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body h2 { margin: 0; font-weight: 700; font-size: 28px; color: var(--accent); }
+  .body p { margin: 0 0 6px; color: var(--muted); line-height: 1.35; flex: 1; }
+  .btn {
+    align-self: flex-start; padding: 8px 22px; border-radius: 6px; font-weight: 700; font-size: 18px;
+    background: var(--accent); color: var(--navy); box-shadow: 0 3px 0 rgba(0,0,0,.35);
+  }
+  .soon { filter: saturate(.55); opacity: .8; }
+  .soon .btn { background: rgba(255,255,255,.15); color: var(--muted); }
+  footer { margin-top: 48px; text-align: center; color: rgba(185,203,240,.6); font-size: 12px; line-height: 1.6; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Game Hub</h1>
+  <p class="sub">Pick a game.</p>
+  <div id="who">Checking sign-in…</div>
+  <div id="games"></div>
+  <footer>
+    Fonts: m6x11 by Daniel Linssen, Pixeloid Sans by GGBotNet (SIL Open Font License).<br>
+    One account for every game here: sign in inside any of them.
+  </footer>
+</main>
+<script src="js/games.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
